@@ -1,0 +1,223 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Car Devil Eyes",
+    "theme_version": "1.0.0",
+    "theme_author": "Devil Eyes Team",
+    "theme_documentation_url": "https://help.shopify.com/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Devil Eyes Brand Colors"
+      },
+      {
+        "type": "color",
+        "id": "color_devil_red",
+        "label": "Devil Red",
+        "default": "#FF0000"
+      },
+      {
+        "type": "color",
+        "id": "color_devil_orange",
+        "label": "Devil Orange",
+        "default": "#FF4500"
+      },
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Black",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "White",
+        "default": "#FFFFFF"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Fonts"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "orbitron_n7",
+        "label": "Heading Font",
+        "info": "Used for headings and important text"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "rajdhani_n4",
+        "label": "Body Font",
+        "info": "Used for body text and general content"
+      }
+    ]
+  },
+  {
+    "name": "Product Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Product Display"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_product_rating",
+        "label": "Show Product Rating",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_product_specs",
+        "label": "Show Technical Specifications",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_installation_guide",
+        "label": "Show Installation Guide",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_customer_reviews",
+        "label": "Show Customer Reviews",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Contact Information",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Business Contact"
+      },
+      {
+        "type": "text",
+        "id": "contact_phone",
+        "label": "Phone Number",
+        "default": "+966 123 456 789"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Email Address",
+        "default": "info@devileyesled.com"
+      },
+      {
+        "type": "textarea",
+        "id": "contact_address",
+        "label": "Business Address",
+        "default": "الرياض، المملكة العربية السعودية"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number (without +)",
+        "info": "Example: 966123456789"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social Media Links"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube_link",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_twitter_link",
+        "label": "Twitter"
+      }
+    ]
+  },
+  {
+    "name": "SEO Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Search Engine Optimization"
+      },
+      {
+        "type": "textarea",
+        "id": "seo_description",
+        "label": "Meta Description",
+        "default": "Premium Car Devil Eyes LED lights with high brightness and easy installation. Transform your car with our professional automotive lighting solutions."
+      },
+      {
+        "type": "textarea",
+        "id": "seo_keywords",
+        "label": "Meta Keywords",
+        "default": "car devil eyes, LED car lights, automotive LED, car accessories, LED installation"
+      }
+    ]
+  },
+  {
+    "name": "Performance",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Performance Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_lazy_loading",
+        "label": "Enable Lazy Loading",
+        "default": true,
+        "info": "Improves page load speed by loading images only when needed"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable Animations",
+        "default": true,
+        "info": "Disable to improve performance on slower devices"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_glow_effects",
+        "label": "Enable Glow Effects",
+        "default": true,
+        "info": "Devil Eyes signature glow effects"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon Image",
+        "info": "32 x 32px .png recommended"
+      }
+    ]
+  }
+]

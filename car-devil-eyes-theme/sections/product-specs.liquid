@@ -1,0 +1,452 @@
+<section class="product-specs" id="features">
+  <div class="specs-container">
+    <div class="section-header">
+      <h2 class="section-title glow-text">{{ section.settings.section_title | default: 'المواصفات التقنية' }}</h2>
+      <p class="section-subtitle">{{ section.settings.section_subtitle | default: 'تفاصيل تقنية متقدمة لأداء استثنائي' }}</p>
+    </div>
+
+    <div class="specs-grid">
+      <!-- Technical Specifications -->
+      <div class="specs-card devil-glow">
+        <h3 class="card-title">المواصفات الكهربائية</h3>
+        <div class="specs-list">
+          <div class="spec-item">
+            <span class="spec-label">الجهد:</span>
+            <span class="spec-value">{{ section.settings.voltage | default: '12V DC' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">القدرة:</span>
+            <span class="spec-value">{{ section.settings.power | default: '18W' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">التيار:</span>
+            <span class="spec-value">{{ section.settings.current | default: '1.5A' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">نوع LED:</span>
+            <span class="spec-value">{{ section.settings.led_type | default: 'CREE XM-L2' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Physical Specifications -->
+      <div class="specs-card devil-glow">
+        <h3 class="card-title">المواصفات الفيزيائية</h3>
+        <div class="specs-list">
+          <div class="spec-item">
+            <span class="spec-label">القطر:</span>
+            <span class="spec-value">{{ section.settings.diameter | default: '90mm' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">العمق:</span>
+            <span class="spec-value">{{ section.settings.depth | default: '45mm' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">الوزن:</span>
+            <span class="spec-value">{{ section.settings.weight | default: '250g' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">المادة:</span>
+            <span class="spec-value">{{ section.settings.material | default: 'Aluminum Alloy' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Specifications -->
+      <div class="specs-card devil-glow">
+        <h3 class="card-title">مواصفات الأداء</h3>
+        <div class="specs-list">
+          <div class="spec-item">
+            <span class="spec-label">السطوع:</span>
+            <span class="spec-value">{{ section.settings.brightness | default: '3000 Lumens' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">زاوية الإضاءة:</span>
+            <span class="spec-value">{{ section.settings.beam_angle | default: '120°' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">درجة الحرارة:</span>
+            <span class="spec-value">{{ section.settings.color_temp | default: '6000K' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">العمر الافتراضي:</span>
+            <span class="spec-value">{{ section.settings.lifespan | default: '50,000 Hours' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Environmental Specifications -->
+      <div class="specs-card devil-glow">
+        <h3 class="card-title">مقاومة البيئة</h3>
+        <div class="specs-list">
+          <div class="spec-item">
+            <span class="spec-label">مقاومة الماء:</span>
+            <span class="spec-value">{{ section.settings.waterproof | default: 'IP67' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">درجة الحرارة:</span>
+            <span class="spec-value">{{ section.settings.temp_range | default: '-40°C to +85°C' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">مقاومة الاهتزاز:</span>
+            <span class="spec-value">{{ section.settings.vibration | default: '10G' }}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">الضمان:</span>
+            <span class="spec-value glow-text">{{ section.settings.warranty | default: 'سنتان' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Highlight -->
+    <div class="features-highlight">
+      <h3 class="highlight-title">لماذا تختار Devil Eyes؟</h3>
+      <div class="features-grid">
+        <div class="feature-highlight">
+          <div class="feature-icon-large">🔥</div>
+          <h4>إضاءة شيطانية</h4>
+          <p>{{ section.settings.highlight_1 | default: 'إضاءة حمراء مميزة تعطي سيارتك مظهراً شيطانياً مخيفاً' }}</p>
+        </div>
+        <div class="feature-highlight">
+          <div class="feature-icon-large">⚡</div>
+          <h4>تقنية متقدمة</h4>
+          <p>{{ section.settings.highlight_2 | default: 'تقنية LED متطورة توفر إضاءة قوية واستهلاك طاقة منخفض' }}</p>
+        </div>
+        <div class="feature-highlight">
+          <div class="feature-icon-large">🛡️</div>
+          <h4>مقاومة عالية</h4>
+          <p>{{ section.settings.highlight_3 | default: 'مقاوم للماء والغبار والصدمات لأداء موثوق في جميع الظروف' }}</p>
+        </div>
+        <div class="feature-highlight">
+          <div class="feature-icon-large">⚙️</div>
+          <h4>تركيب سهل</h4>
+          <p>{{ section.settings.highlight_4 | default: 'تركيب بسيط لا يحتاج خبرة، مع دليل مفصل باللغة العربية' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-specs {
+    padding: 80px 0;
+    background: var(--gradient-dark);
+    position: relative;
+  }
+
+  .specs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-light-gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .specs-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    transition: var(--transition-glow);
+  }
+
+  .specs-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .card-title {
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-devil-red);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .specs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .spec-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: rgba(255, 0, 0, 0.05);
+    border-radius: var(--border-radius);
+    border-left: 3px solid var(--color-devil-red);
+  }
+
+  .spec-label {
+    font-weight: 600;
+    color: var(--color-white);
+  }
+
+  .spec-value {
+    font-weight: 700;
+    color: var(--color-devil-red);
+    font-family: var(--font-primary);
+  }
+
+  .features-highlight {
+    background: rgba(255, 0, 0, 0.05);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .highlight-title {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color-devil-red);
+    margin-bottom: 2rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-highlight {
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    transition: var(--transition);
+  }
+
+  .feature-highlight:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: var(--color-devil-red);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .feature-icon-large {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-highlight h4 {
+    font-family: var(--font-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-devil-red);
+    margin-bottom: 1rem;
+  }
+
+  .feature-highlight p {
+    color: var(--color-light-gray);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .specs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .spec-item {
+      flex-direction: column;
+      text-align: center;
+      gap: 0.5rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Specifications",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "المواصفات التقنية"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "تفاصيل تقنية متقدمة لأداء استثنائي"
+    },
+    {
+      "type": "header",
+      "content": "Electrical Specifications"
+    },
+    {
+      "type": "text",
+      "id": "voltage",
+      "label": "Voltage",
+      "default": "12V DC"
+    },
+    {
+      "type": "text",
+      "id": "power",
+      "label": "Power",
+      "default": "18W"
+    },
+    {
+      "type": "text",
+      "id": "current",
+      "label": "Current",
+      "default": "1.5A"
+    },
+    {
+      "type": "text",
+      "id": "led_type",
+      "label": "LED Type",
+      "default": "CREE XM-L2"
+    },
+    {
+      "type": "header",
+      "content": "Physical Specifications"
+    },
+    {
+      "type": "text",
+      "id": "diameter",
+      "label": "Diameter",
+      "default": "90mm"
+    },
+    {
+      "type": "text",
+      "id": "depth",
+      "label": "Depth",
+      "default": "45mm"
+    },
+    {
+      "type": "text",
+      "id": "weight",
+      "label": "Weight",
+      "default": "250g"
+    },
+    {
+      "type": "text",
+      "id": "material",
+      "label": "Material",
+      "default": "Aluminum Alloy"
+    },
+    {
+      "type": "header",
+      "content": "Performance Specifications"
+    },
+    {
+      "type": "text",
+      "id": "brightness",
+      "label": "Brightness",
+      "default": "3000 Lumens"
+    },
+    {
+      "type": "text",
+      "id": "beam_angle",
+      "label": "Beam Angle",
+      "default": "120°"
+    },
+    {
+      "type": "text",
+      "id": "color_temp",
+      "label": "Color Temperature",
+      "default": "6000K"
+    },
+    {
+      "type": "text",
+      "id": "lifespan",
+      "label": "Lifespan",
+      "default": "50,000 Hours"
+    },
+    {
+      "type": "header",
+      "content": "Environmental Specifications"
+    },
+    {
+      "type": "text",
+      "id": "waterproof",
+      "label": "Waterproof Rating",
+      "default": "IP67"
+    },
+    {
+      "type": "text",
+      "id": "temp_range",
+      "label": "Temperature Range",
+      "default": "-40°C to +85°C"
+    },
+    {
+      "type": "text",
+      "id": "vibration",
+      "label": "Vibration Resistance",
+      "default": "10G"
+    },
+    {
+      "type": "text",
+      "id": "warranty",
+      "label": "Warranty",
+      "default": "سنتان"
+    },
+    {
+      "type": "header",
+      "content": "Feature Highlights"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_1",
+      "label": "Highlight 1",
+      "default": "إضاءة حمراء مميزة تعطي سيارتك مظهراً شيطانياً مخيفاً"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_2",
+      "label": "Highlight 2",
+      "default": "تقنية LED متطورة توفر إضاءة قوية واستهلاك طاقة منخفض"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_3",
+      "label": "Highlight 3",
+      "default": "مقاوم للماء والغبار والصدمات لأداء موثوق في جميع الظروف"
+    },
+    {
+      "type": "textarea",
+      "id": "highlight_4",
+      "label": "Highlight 4",
+      "default": "تركيب بسيط لا يحتاج خبرة، مع دليل مفصل باللغة العربية"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Specifications"
+    }
+  ]
+}
+{% endschema %}

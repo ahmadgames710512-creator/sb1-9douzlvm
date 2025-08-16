@@ -1,0 +1,151 @@
+<section class="faq-section section-padding">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Everything you need to know about DevilSight LED lights</p>
+    </div>
+    
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Will these LED lights work with my car?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>DevilSight LED lights are compatible with most cars manufactured after 2005. They work with 12V DC systems and have universal mounting brackets. For specific compatibility questions, please contact our support team with your car model and year.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>How difficult is the installation process?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Installation is designed to be plug-and-play and takes about 15-30 minutes. We provide a comprehensive installation guide in both English and Arabic, plus video tutorials. No complex wiring or modifications to your car are required.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Do you deliver to all areas in Lebanon?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes! We deliver nationwide throughout Lebanon including Beirut, Tripoli, Sidon, Tyre, Baalbek, Zahle, and all surrounding areas. Delivery typically takes 1-3 business days depending on your location.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>What's included in the warranty?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Every DevilSight LED light comes with a 2-year manufacturer warranty covering defects in materials and workmanship. This includes free replacement if your lights fail under normal use conditions.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Are these legal to use on Lebanese roads?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, when installed properly as accent lights, they comply with Lebanese traffic regulations. However, we recommend checking with local authorities if you're unsure. The lights should not interfere with standard headlight operation.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>Can I change the colors of the LED lights?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Our RGB models feature multiple color options and can cycle through various colors. You can choose solid colors (white, blue, red, purple) or set them to color-changing mode. The basic model comes in classic white only.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>What payment methods do you accept?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>We accept cash on delivery (COD) throughout Lebanon, as well as bank transfers and major credit cards (Visa, MasterCard). For international customers, we also accept PayPal.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>How long do the LED lights last?</span>
+          <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6,9 12,15 18,9"></polyline>
+          </svg>
+        </button>
+        <div class="faq-answer">
+          <p>Our premium automotive-grade LEDs are rated for 50,000+ hours of operation. With typical usage, this translates to 10+ years of reliable service. They're built to withstand Lebanon's challenging weather and road conditions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const faqItems = document.querySelectorAll('.faq-item');
+  
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    
+    question.addEventListener('click', function() {
+      const isOpen = this.getAttribute('aria-expanded') === 'true';
+      
+      // Close all other FAQ items
+      faqItems.forEach(otherItem => {
+        const otherQuestion = otherItem.querySelector('.faq-question');
+        const otherAnswer = otherItem.querySelector('.faq-answer');
+        otherQuestion.setAttribute('aria-expanded', 'false');
+        otherAnswer.style.maxHeight = null;
+        otherItem.classList.remove('active');
+      });
+      
+      // Toggle current item
+      if (!isOpen) {
+        this.setAttribute('aria-expanded', 'true');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        item.classList.add('active');
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Frequently Asked Questions"
+    }
+  ]
+}
+{% endschema %}

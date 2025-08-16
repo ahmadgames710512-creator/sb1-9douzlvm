@@ -1,0 +1,529 @@
+<footer class="devil-footer">
+  <div class="footer-container">
+    <!-- Main Footer Content -->
+    <div class="footer-main">
+      <!-- Brand Section -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-text glow-text">{{ section.settings.logo_text | default: 'DEVIL' }}</span>
+          <span class="logo-accent">{{ section.settings.logo_accent | default: 'EYES' }}</span>
+        </div>
+        <p class="footer-description">
+          {{ section.settings.brand_description | default: 'نحن نصنع أفضل إضاءة LED للسيارات. منتجاتنا تجمع بين الجودة العالية والتصميم المبتكر لتعطي سيارتك مظهراً شيطانياً مميزاً.' }}
+        </p>
+        
+        <!-- Social Media -->
+        <div class="footer-social">
+          {%- if section.settings.facebook_url != blank -%}
+            <a href="{{ section.settings.facebook_url }}" class="social-link" target="_blank" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.instagram_url != blank -%}
+            <a href="{{ section.settings.instagram_url }}" class="social-link" target="_blank" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-2.508 0-4.541-2.036-4.541-4.544s2.033-4.544 4.541-4.544c2.508 0 4.544 2.036 4.544 4.544s-2.036 4.544-4.544 4.544zm7.544 0c-2.508 0-4.544-2.036-4.544-4.544s2.036-4.544 4.544-4.544 4.544 2.036 4.544 4.544-2.036 4.544-4.544 4.544z"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.youtube_url != blank -%}
+            <a href="{{ section.settings.youtube_url }}" class="social-link" target="_blank" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.whatsapp_number != blank -%}
+            <a href="https://wa.me/{{ section.settings.whatsapp_number }}" class="social-link whatsapp-link" target="_blank" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.064 3.488"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3 class="footer-title">روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="#product">المنتج</a></li>
+          <li><a href="#features">المميزات</a></li>
+          <li><a href="#installation">دليل التركيب</a></li>
+          <li><a href="#reviews">آراء العملاء</a></li>
+          <li><a href="#contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="footer-section">
+        <h3 class="footer-title">خدمة العملاء</h3>
+        <ul class="footer-links">
+          <li><a href="tel:{{ section.settings.phone_number }}">{{ section.settings.phone_number | default: '+966 123 456 789' }}</a></li>
+          <li><a href="mailto:{{ section.settings.email }}">{{ section.settings.email | default: 'info@devileyesled.com' }}</a></li>
+          <li><a href="#">الشحن والتوصيل</a></li>
+          <li><a href="#">سياسة الإرجاع</a></li>
+          <li><a href="#">الضمان</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-section">
+        <h3 class="footer-title">معلومات التواصل</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>{{ section.settings.address | default: 'الرياض، المملكة العربية السعودية' }}</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>{{ section.settings.phone_number | default: '+966 123 456 789' }}</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <span>{{ section.settings.email | default: 'info@devileyesled.com' }}</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🕒</span>
+            <span>{{ section.settings.working_hours | default: 'الأحد - الخميس: 9 صباحاً - 6 مساءً' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+      <div class="trust-badge devil-glow">
+        <span class="trust-icon">🛡️</span>
+        <span>ضمان سنتين</span>
+      </div>
+      <div class="trust-badge devil-glow">
+        <span class="trust-icon">🚚</span>
+        <span>شحن مجاني</span>
+      </div>
+      <div class="trust-badge devil-glow">
+        <span class="trust-icon">💳</span>
+        <span>دفع آمن</span>
+      </div>
+      <div class="trust-badge devil-glow">
+        <span class="trust-icon">📞</span>
+        <span>دعم 24/7</span>
+      </div>
+      <div class="trust-badge devil-glow">
+        <span class="trust-icon">✅</span>
+        <span>جودة مضمونة</span>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          © {{ 'now' | date: "%Y" }} {{ section.settings.company_name | default: 'Devil Eyes LED' }}. جميع الحقوق محفوظة.
+        </p>
+        <div class="footer-legal">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+          <a href="#">سياسة الإرجاع</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  {%- if section.settings.whatsapp_number != blank -%}
+    <div class="floating-whatsapp">
+      <a href="https://wa.me/{{ section.settings.whatsapp_number }}?text={{ section.settings.whatsapp_message | url_encode }}" 
+         class="whatsapp-float devil-glow" 
+         target="_blank" 
+         aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.064 3.488"/>
+        </svg>
+      </a>
+    </div>
+  {%- endif -%}
+</footer>
+
+<style>
+  .devil-footer {
+    background: var(--gradient-dark);
+    border-top: 3px solid var(--color-devil-red);
+    position: relative;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem 2rem;
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand {
+    max-width: 400px;
+  }
+
+  .footer-logo {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-logo .logo-text {
+    color: var(--color-devil-red);
+  }
+
+  .footer-logo .logo-accent {
+    color: var(--color-white);
+  }
+
+  .footer-description {
+    color: var(--color-light-gray);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid var(--color-devil-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-devil-red);
+    text-decoration: none;
+    transition: var(--transition-glow);
+  }
+
+  .social-link:hover {
+    background: var(--color-devil-red);
+    color: var(--color-white);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+  }
+
+  .social-link svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .whatsapp-link:hover {
+    background: #25D366;
+    border-color: #25D366;
+  }
+
+  .footer-title {
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-devil-red);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-links a {
+    color: var(--color-light-gray);
+    text-decoration: none;
+    transition: var(--transition);
+    display: block;
+    padding: 0.25rem 0;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-devil-red);
+    transform: translateX(5px);
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: var(--color-light-gray);
+    line-height: 1.5;
+  }
+
+  .contact-icon {
+    font-size: 1.2rem;
+    margin-top: 0.1rem;
+  }
+
+  .trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem 1.5rem;
+    color: var(--color-white);
+    font-weight: 600;
+    transition: var(--transition-glow);
+  }
+
+  .trust-badge:hover {
+    transform: translateY(-2px);
+  }
+
+  .trust-icon {
+    font-size: 1.2rem;
+  }
+
+  .footer-bottom {
+    border-top: 2px solid var(--color-devil-red);
+    padding-top: 2rem;
+  }
+
+  .footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .copyright {
+    color: var(--color-light-gray);
+    margin: 0;
+  }
+
+  .footer-legal {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-legal a {
+    color: var(--color-light-gray);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .footer-legal a:hover {
+    color: var(--color-devil-red);
+  }
+
+  .floating-whatsapp {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+  }
+
+  .whatsapp-float {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    transition: var(--transition-glow);
+    animation: pulse 2s infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+  }
+
+  .whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+    50% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.8); }
+    100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+  }
+
+  @media (max-width: 1024px) {
+    .footer-main {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .trust-badges {
+      gap: 1rem;
+    }
+
+    .trust-badge {
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-main {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-bottom-content {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer-legal {
+      justify-content: center;
+    }
+
+    .trust-badges {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .floating-whatsapp {
+      bottom: 1rem;
+      right: 1rem;
+    }
+
+    .whatsapp-float {
+      width: 50px;
+      height: 50px;
+    }
+
+    .whatsapp-float svg {
+      width: 25px;
+      height: 25px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo Text (First Part)",
+      "default": "DEVIL"
+    },
+    {
+      "type": "text",
+      "id": "logo_accent",
+      "label": "Logo Accent (Second Part)",
+      "default": "EYES"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand Description",
+      "default": "نحن نصنع أفضل إضاءة LED للسيارات. منتجاتنا تجمع بين الجودة العالية والتصميم المبتكر لتعطي سيارتك مظهراً شيطانياً مميزاً."
+    },
+    {
+      "type": "text",
+      "id": "company_name",
+      "label": "Company Name",
+      "default": "Devil Eyes LED"
+    },
+    {
+      "type": "header",
+      "content": "Contact Information"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone Number",
+      "default": "+966 123 456 789"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email Address",
+      "default": "info@devileyesled.com"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Address",
+      "default": "الرياض، المملكة العربية السعودية"
+    },
+    {
+      "type": "text",
+      "id": "working_hours",
+      "label": "Working Hours",
+      "default": "الأحد - الخميس: 9 صباحاً - 6 مساءً"
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube_url",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp Number (without +)",
+      "info": "Example: 966123456789"
+    },
+    {
+      "type": "textarea",
+      "id": "whatsapp_message",
+      "label": "WhatsApp Default Message",
+      "default": "مرحباً، أريد الاستفسار عن Devil Eyes LED"
+    }
+  ]
+}
+{% endschema %}

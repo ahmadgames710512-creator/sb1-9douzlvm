@@ -1,0 +1,20 @@
+{% comment %}
+  Professional Homepage Template
+{% endcomment %}
+
+{% section 'hero-banner' %}
+{% section 'product-grid' %}
+
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "WebSite",
+  "name": "{{ shop.name }}",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ routes.search_url }}?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "url": "{{ shop.url }}{{ page.url }}"
+}
+</script>

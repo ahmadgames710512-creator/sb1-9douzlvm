@@ -1,0 +1,543 @@
+{% comment %}
+  DevilSight Cart Page Template
+{% endcomment %}
+
+<div class="cart-container">
+  <div class="container">
+    <div class="cart-header">
+      <h1 class="cart-title">Your Cart</h1>
+    </div>
+
+    <div class="cart-content">
+      {% if cart.item_count > 0 %}
+        <div class="cart-items">
+          {% for item in cart.items %}
+            <div class="cart-item" data-key="{{ item.key }}">
+              <div class="item-image">
+                {% if item.image %}
+                  <img src="{{ item.image | img_url: '150x150' }}" alt="{{ item.title }}" loading="lazy">
+                {% else %}
+                  <div class="item-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21,15 16,10 5,21"></polyline>
+                    </svg>
+                  </div>
+                {% endif %}
+              </div>
+              
+              <div class="item-details">
+                <h3 class="item-title">{{ item.product.title }}</h3>
+                {% unless item.product.has_only_default_variant %}
+                  <p class="item-variant">{{ item.variant.title }}</p>
+                {% endunless %}
+                <p class="item-price">{{ item.price | money }}</p>
+              </div>
+              
+              <div class="item-quantity">
+                <label for="quantity-{{ forloop.index }}" class="visually-hidden">Quantity</label>
+                <input 
+                  type="number" 
+                  id="quantity-{{ forloop.index }}"
+                  name="updates[]" 
+                  value="{{ item.quantity }}" 
+                  min="0"
+                  data-key="{{ item.key }}"
+                  class="quantity-input"
+                >
+              </div>
+              
+              <div class="item-total">
+                <span class="total-price">{{ item.line_price | money }}</span>
+              </div>
+              
+              <button class="item-remove" data-key="{{ item.key }}" aria-label="Remove {{ item.title }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-card">
+            <h2 class="summary-title">Order Summary</h2>
+            
+            <div class="summary-line">
+              <span>Subtotal ({{ cart.item_count }} item{{ cart.item_count | pluralize }})</span>
+              <span class="summary-price">{{ cart.total_price | money }}</span>
+            </div>
+            
+            <div class="summary-line">
+              <span>Shipping</span>
+              <span class="summary-price">Calculated at checkout</span>
+            </div>
+            
+            <div class="summary-line total-line">
+              <span>Total</span>
+              <span class="summary-price total-price">{{ cart.total_price | money }}</span>
+            </div>
+            
+            <div class="cart-actions">
+              <button type="submit" name="update" class="btn btn-secondary update-cart">
+                Update Cart
+              </button>
+              <button type="submit" name="checkout" class="btn btn-primary checkout-btn">
+                Checkout
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="shipping-info">
+              <div class="info-item">
+                <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+                <span>Free shipping on orders over $150</span>
+              </div>
+              <div class="info-item">
+                <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a3 3 0 0 0-3 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V5a3 3 0 0 0-3-3Z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span>2-year warranty included</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="empty-cart">
+          <div class="empty-cart-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="m1 1 4 4 5.5 11h8.5c.6 0 1.1-.4 1.3-1L23 4H6"></path>
+            </svg>
+          </div>
+          <h2 class="empty-cart-title">Your cart is empty</h2>
+          <p class="empty-cart-text">Discover our premium LED lights and transform your ride today!</p>
+          <a href="/collections/all" class="btn btn-primary">Shop Now</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<style>
+/* Cart-specific styles */
+.cart-container {
+  padding-top: 120px;
+  min-height: 100vh;
+}
+
+.cart-header {
+  text-align: center;
+  margin-bottom: var(--spacing-4xl);
+}
+
+.cart-title {
+  font-size: var(--font-size-4xl);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cart-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-4xl);
+  align-items: start;
+}
+
+.cart-items {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-2xl);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 120px 40px;
+  gap: var(--spacing-lg);
+  align-items: center;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.item-image img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--border-radius-md);
+}
+
+.item-placeholder {
+  width: 80px;
+  height: 80px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-placeholder svg {
+  width: 30px;
+  height: 30px;
+  color: var(--color-text-muted);
+}
+
+.item-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--spacing-xs);
+}
+
+.item-variant {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.item-price {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.quantity-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm);
+  color: var(--color-text);
+  text-align: center;
+  font-size: var(--font-size-base);
+}
+
+.total-price {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.item-remove {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+  transition: var(--transition-fast);
+}
+
+.item-remove:hover {
+  color: var(--color-error);
+  background: rgba(255, 71, 87, 0.1);
+}
+
+.item-remove svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cart-summary {
+  position: sticky;
+  top: 120px;
+}
+
+.summary-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-2xl);
+}
+
+.summary-title {
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+}
+
+.total-line {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+.summary-price {
+  font-weight: var(--font-weight-semibold);
+}
+
+.cart-actions {
+  margin: var(--spacing-2xl) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.checkout-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: var(--font-size-lg);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.update-cart {
+  width: 100%;
+  justify-content: center;
+}
+
+.shipping-info {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.info-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+}
+
+.empty-cart {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-5xl);
+}
+
+.empty-cart-icon {
+  margin: 0 auto var(--spacing-2xl);
+  width: 120px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-cart-icon svg {
+  width: 60px;
+  height: 60px;
+  color: var(--color-text-muted);
+}
+
+.empty-cart-title {
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.empty-cart-text {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-2xl);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 1024px) {
+  .cart-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+  
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-item {
+    grid-template-columns: 60px 1fr 80px 30px;
+    gap: var(--spacing-md);
+  }
+  
+  .item-total {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+  }
+  
+  .item-quantity {
+    grid-column: 3;
+  }
+  
+  .item-remove {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  
+  .item-image img,
+  .item-placeholder {
+    width: 60px;
+    height: 60px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const cartForm = document.querySelector('form[action="/cart"]') || document.createElement('form');
+  cartForm.action = '/cart';
+  cartForm.method = 'POST';
+  
+  // Quantity change handling
+  const quantityInputs = document.querySelectorAll('.quantity-input');
+  quantityInputs.forEach(input => {
+    input.addEventListener('change', debounce(function() {
+      updateCartItem(this.dataset.key, this.value);
+    }, 300));
+  });
+  
+  // Remove item handling
+  const removeButtons = document.querySelectorAll('.item-remove');
+  removeButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      updateCartItem(this.dataset.key, 0);
+    });
+  });
+  
+  // Update cart button
+  const updateCartBtn = document.querySelector('.update-cart');
+  if (updateCartBtn) {
+    updateCartBtn.addEventListener('click', function() {
+      updateCart();
+    });
+  }
+  
+  // Checkout button
+  const checkoutBtn = document.querySelector('.checkout-btn');
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', function() {
+      window.location.href = '/checkout';
+    });
+  }
+  
+  async function updateCartItem(key, quantity) {
+    try {
+      const response = await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          id: key,
+          quantity: parseInt(quantity)
+        })
+      });
+      
+      if (response.ok) {
+        window.location.reload();
+      } else {
+        throw new Error('Failed to update cart');
+      }
+    } catch (error) {
+      console.error('Error updating cart:', error);
+      showNotification('Failed to update cart. Please try again.', 'error');
+    }
+  }
+  
+  function updateCart() {
+    const updates = {};
+    quantityInputs.forEach(input => {
+      updates[input.dataset.key] = parseInt(input.value);
+    });
+    
+    fetch('/cart/update.js', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ updates })
+    })
+    .then(response => response.json())
+    .then(cart => {
+      window.location.reload();
+    })
+    .catch(error => {
+      console.error('Error updating cart:', error);
+      showNotification('Failed to update cart. Please try again.', 'error');
+    });
+  }
+  
+  function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `cart-notification cart-notification--${type}`;
+    notification.textContent = message;
+    
+    Object.assign(notification.style, {
+      position: 'fixed',
+      top: '100px',
+      right: '20px',
+      padding: '16px 24px',
+      borderRadius: '8px',
+      color: 'white',
+      fontWeight: '500',
+      zIndex: '9999',
+      transform: 'translateX(100%)',
+      transition: 'transform 0.3s ease',
+      background: type === 'error' ? 'var(--color-error)' : 'var(--color-primary)'
+    });
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      notification.style.transform = 'translateX(0)';
+    }, 100);
+    
+    setTimeout(() => {
+      notification.style.transform = 'translateX(100%)';
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 300);
+    }, 3000);
+  }
+  
+  function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  }
+});
+</script>

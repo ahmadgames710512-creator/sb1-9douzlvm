@@ -1,0 +1,474 @@
+{% comment %}
+  DevilSight Collection Page Template
+  For displaying product collections
+{% endcomment %}
+
+<div class="collection-container">
+  <div class="container">
+    <!-- Collection Header -->
+    <div class="collection-header section-padding">
+      <h1 class="collection-title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="collection-description">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+      
+      <div class="collection-stats">
+        <span class="product-count">{{ collection.products.size }} products</span>
+      </div>
+    </div>
+
+    <!-- Collection Filters -->
+    <div class="collection-filters">
+      <div class="filter-group">
+        <label for="sort-by">Sort by:</label>
+        <select id="sort-by" name="sort_by">
+          <option value="manual">Featured</option>
+          <option value="best-selling">Best Selling</option>
+          <option value="title-ascending">A-Z</option>
+          <option value="title-descending">Z-A</option>
+          <option value="price-ascending">Price: Low to High</option>
+          <option value="price-descending">Price: High to Low</option>
+          <option value="created-descending">Newest</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid">
+      {%- for product in collection.products -%}
+        <div class="product-card">
+          <a href="{{ product.url }}" class="product-card__link">
+            <div class="product-card__image">
+              {%- if product.featured_image -%}
+                <img 
+                  src="{{ product.featured_image | img_url: '400x400' }}" 
+                  alt="{{ product.featured_image.alt | escape }}"
+                  loading="lazy"
+                  class="product-image"
+                >
+              {%- else -%}
+                <div class="product-placeholder">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21,15 16,10 5,21"></polyline>
+                  </svg>
+                </div>
+              {%- endif -%}
+              
+              {%- if product.compare_at_price > product.price -%}
+                <span class="product-badge sale-badge">Sale</span>
+              {%- endif -%}
+              
+              {%- unless product.available -%}
+                <span class="product-badge sold-out-badge">Sold Out</span>
+              {%- endunless -%}
+            </div>
+            
+            <div class="product-card__info">
+              <h3 class="product-title">{{ product.title }}</h3>
+              <div class="product-price">
+                <span class="current-price">{{ product.price | money }}</span>
+                {%- if product.compare_at_price > product.price -%}
+                  <span class="compare-price">{{ product.compare_at_price | money }}</span>
+                {%- endif -%}
+              </div>
+              
+              {%- if product.description != blank -%}
+                <p class="product-description">
+                  {{ product.description | strip_html | truncatewords: 15 }}
+                </p>
+              {%- endif -%}
+              
+              <div class="product-features">
+                <span class="feature-tag">⚡ Easy Install</span>
+                <span class="feature-tag">🛡️ Waterproof</span>
+                <span class="feature-tag">✨ Premium LED</span>
+              </div>
+            </div>
+          </a>
+          
+          <div class="product-card__actions">
+            {%- if product.available -%}
+              <button class="btn btn-primary quick-add" data-product-id="{{ product.id }}">
+                Quick Add to Cart
+              </button>
+            {%- else -%}
+              <button class="btn btn-secondary" disabled>
+                Sold Out
+              </button>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- else -%}
+        <div class="empty-collection">
+          <h2>No products found</h2>
+          <p>Check back soon for new products!</p>
+          <a href="/" class="btn btn-primary">Continue Shopping</a>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Pagination -->
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="Collection navigation">
+        <ul class="pagination-list">
+          {%- if paginate.previous -%}
+            <li>
+              <a href="{{ paginate.previous.url }}" class="pagination-link" aria-label="Previous page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15,18 9,12 15,6"></polyline>
+                </svg>
+                Previous
+              </a>
+            </li>
+          {%- endif -%}
+          
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <li>
+                <a href="{{ part.url }}" class="pagination-link">{{ part.title }}</a>
+              </li>
+            {%- else -%}
+              <li>
+                <span class="pagination-link current">{{ part.title }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+          
+          {%- if paginate.next -%}
+            <li>
+              <a href="{{ paginate.next.url }}" class="pagination-link" aria-label="Next page">
+                Next
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9,18 15,12 9,6"></polyline>
+                </svg>
+              </a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+</div>
+
+<style>
+/* Collection-specific styles */
+.collection-container {
+  padding-top: 100px;
+  min-height: 100vh;
+}
+
+.collection-header {
+  text-align: center;
+  margin-bottom: var(--spacing-4xl);
+}
+
+.collection-title {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--spacing-lg);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.collection-description {
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.product-count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.collection-filters {
+  margin-bottom: var(--spacing-3xl);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius-lg);
+  backdrop-filter: blur(10px);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.filter-group label {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.filter-group select {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--spacing-2xl);
+  margin-bottom: var(--spacing-4xl);
+}
+
+.product-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.product-card__image {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-normal);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.product-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-background-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon {
+  width: 60px;
+  height: 60px;
+  color: var(--color-text-muted);
+}
+
+.product-badge {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.sale-badge {
+  background: var(--color-error);
+  color: white;
+}
+
+.sold-out-badge {
+  background: var(--color-text-muted);
+  color: white;
+}
+
+.product-card__info {
+  padding: var(--spacing-xl);
+}
+
+.product-title {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.3;
+}
+
+.product-price {
+  margin-bottom: var(--spacing-md);
+}
+
+.current-price {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.compare-price {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  margin-left: var(--spacing-sm);
+}
+
+.product-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  margin-bottom: var(--spacing-md);
+}
+
+.product-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.feature-tag {
+  font-size: var(--font-size-xs);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-secondary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.product-card__actions {
+  padding: 0 var(--spacing-xl) var(--spacing-xl);
+}
+
+.quick-add {
+  width: 100%;
+}
+
+.empty-collection {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-5xl) var(--spacing-lg);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-4xl);
+}
+
+.pagination-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--spacing-sm);
+}
+
+.pagination-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.pagination-link:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.pagination-link.current {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.pagination-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  
+  .collection-filters {
+    padding: var(--spacing-md);
+  }
+  
+  .filter-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .pagination-list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+</style>
+
+<script>
+// Quick add functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const quickAddButtons = document.querySelectorAll('.quick-add');
+  
+  quickAddButtons.forEach(button => {
+    button.addEventListener('click', async function() {
+      const productId = this.dataset.productId;
+      const originalText = this.textContent;
+      
+      // Show loading state
+      this.disabled = true;
+      this.textContent = 'Adding...';
+      
+      try {
+        const response = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            id: productId,
+            quantity: 1
+          })
+        });
+        
+        if (response.ok) {
+          this.textContent = 'Added!';
+          // Update cart count
+          if (window.DevilSightTheme) {
+            new window.DevilSightTheme().updateCartCount();
+          }
+          
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.disabled = false;
+          }, 2000);
+        } else {
+          throw new Error('Failed to add to cart');
+        }
+      } catch (error) {
+        this.textContent = 'Error';
+        setTimeout(() => {
+          this.textContent = originalText;
+          this.disabled = false;
+        }, 2000);
+      }
+    });
+  });
+});
+</script>
+
+{% paginate collection.products by 12 %}
+  <!-- Content rendered above -->
+{% endpaginate %}

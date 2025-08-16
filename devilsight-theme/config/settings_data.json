@@ -1,0 +1,23 @@
+{
+  "current": {
+    "color_primary": "#FF006E",
+    "color_secondary": "#8338EC",
+    "color_accent": "#3A86FF",
+    "type_header_font": "inter_n4",
+    "type_body_font": "inter_n4",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "DevilSight"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "phone_number": "+961 123 456 789"
+        }
+      }
+    }
+  }
+}

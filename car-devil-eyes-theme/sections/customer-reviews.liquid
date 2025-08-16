@@ -1,0 +1,797 @@
+<section class="customer-reviews" id="reviews">
+  <div class="reviews-container">
+    <div class="section-header">
+      <h2 class="section-title glow-text">{{ section.settings.section_title | default: 'آراء العملاء' }}</h2>
+      <p class="section-subtitle">{{ section.settings.section_subtitle | default: 'ماذا يقول عملاؤنا عن Devil Eyes' }}</p>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div class="reviews-grid">
+      <div class="review-card devil-glow">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">
+              {%- if section.settings.reviewer_1_image != blank -%}
+                <img src="{{ section.settings.reviewer_1_image | img_url: '80x80' }}" alt="{{ section.settings.reviewer_1_name }}">
+              {%- else -%}
+                <div class="avatar-placeholder">{{ section.settings.reviewer_1_name | default: 'أحمد' | slice: 0 }}</div>
+              {%- endif -%}
+            </div>
+            <div class="reviewer-details">
+              <h4 class="reviewer-name">{{ section.settings.reviewer_1_name | default: 'أحمد محمد' }}</h4>
+              <p class="reviewer-location">{{ section.settings.reviewer_1_location | default: 'الرياض، السعودية' }}</p>
+              <div class="review-rating">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">{{ section.settings.reviewer_1_date | default: 'منذ أسبوع' }}</div>
+        </div>
+        <div class="review-content">
+          <p class="review-text">{{ section.settings.reviewer_1_review | default: 'منتج رائع! غير شكل سيارتي تماماً. الإضاءة قوية والتركيب كان سهل جداً. أنصح به بشدة!' }}</p>
+          {%- if section.settings.reviewer_1_car != blank -%}
+            <div class="reviewer-car">
+              <span class="car-icon">🚗</span>
+              <span>{{ section.settings.reviewer_1_car }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="review-card devil-glow">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">
+              {%- if section.settings.reviewer_2_image != blank -%}
+                <img src="{{ section.settings.reviewer_2_image | img_url: '80x80' }}" alt="{{ section.settings.reviewer_2_name }}">
+              {%- else -%}
+                <div class="avatar-placeholder">{{ section.settings.reviewer_2_name | default: 'سارة' | slice: 0 }}</div>
+              {%- endif -%}
+            </div>
+            <div class="reviewer-details">
+              <h4 class="reviewer-name">{{ section.settings.reviewer_2_name | default: 'سارة أحمد' }}</h4>
+              <p class="reviewer-location">{{ section.settings.reviewer_2_location | default: 'دبي، الإمارات' }}</p>
+              <div class="review-rating">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">{{ section.settings.reviewer_2_date | default: 'منذ 3 أيام' }}</div>
+        </div>
+        <div class="review-content">
+          <p class="review-text">{{ section.settings.reviewer_2_review | default: 'جودة ممتازة وخدمة عملاء رائعة. وصل المنتج بسرعة والتعبئة كانت محترفة. سيارتي أصبحت تلفت الأنظار!' }}</p>
+          {%- if section.settings.reviewer_2_car != blank -%}
+            <div class="reviewer-car">
+              <span class="car-icon">🚗</span>
+              <span>{{ section.settings.reviewer_2_car }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="review-card devil-glow">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">
+              {%- if section.settings.reviewer_3_image != blank -%}
+                <img src="{{ section.settings.reviewer_3_image | img_url: '80x80' }}" alt="{{ section.settings.reviewer_3_name }}">
+              {%- else -%}
+                <div class="avatar-placeholder">{{ section.settings.reviewer_3_name | default: 'خالد' | slice: 0 }}</div>
+              {%- endif -%}
+            </div>
+            <div class="reviewer-details">
+              <h4 class="reviewer-name">{{ section.settings.reviewer_3_name | default: 'خالد العلي' }}</h4>
+              <p class="reviewer-location">{{ section.settings.reviewer_3_location | default: 'الكويت، الكويت' }}</p>
+              <div class="review-rating">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">{{ section.settings.reviewer_3_date | default: 'منذ يومين' }}</div>
+        </div>
+        <div class="review-content">
+          <p class="review-text">{{ section.settings.reviewer_3_review | default: 'أفضل استثمار لسيارتي! الإضاءة الحمراء تعطي مظهر شيطاني رهيب. المنتج أصلي والضمان ممتاز.' }}</p>
+          {%- if section.settings.reviewer_3_car != blank -%}
+            <div class="reviewer-car">
+              <span class="car-icon">🚗</span>
+              <span>{{ section.settings.reviewer_3_car }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="review-card devil-glow">
+        <div class="review-header">
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">
+              {%- if section.settings.reviewer_4_image != blank -%}
+                <img src="{{ section.settings.reviewer_4_image | img_url: '80x80' }}" alt="{{ section.settings.reviewer_4_name }}">
+              {%- else -%}
+                <div class="avatar-placeholder">{{ section.settings.reviewer_4_name | default: 'فاطمة' | slice: 0 }}</div>
+              {%- endif -%}
+            </div>
+            <div class="reviewer-details">
+              <h4 class="reviewer-name">{{ section.settings.reviewer_4_name | default: 'فاطمة حسن' }}</h4>
+              <p class="reviewer-location">{{ section.settings.reviewer_4_location | default: 'القاهرة، مصر' }}</p>
+              <div class="review-rating">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+              </div>
+            </div>
+          </div>
+          <div class="review-date">{{ section.settings.reviewer_4_date | default: 'منذ 5 أيام' }}</div>
+        </div>
+        <div class="review-content">
+          <p class="review-text">{{ section.settings.reviewer_4_review | default: 'منتج عالي الجودة! التركيب كان أسهل مما توقعت. الدعم الفني ممتاز وردوا على جميع استفساراتي.' }}</p>
+          {%- if section.settings.reviewer_4_car != blank -%}
+            <div class="reviewer-car">
+              <span class="car-icon">🚗</span>
+              <span>{{ section.settings.reviewer_4_car }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Stats -->
+    <div class="review-stats">
+      <div class="stats-card devil-glow">
+        <div class="stat-number glow-text">{{ section.settings.total_reviews | default: '2,847' }}</div>
+        <div class="stat-label">إجمالي التقييمات</div>
+      </div>
+      <div class="stats-card devil-glow">
+        <div class="stat-number glow-text">{{ section.settings.average_rating | default: '4.9' }}</div>
+        <div class="stat-label">متوسط التقييم</div>
+      </div>
+      <div class="stats-card devil-glow">
+        <div class="stat-number glow-text">{{ section.settings.five_star_percent | default: '94%' }}</div>
+        <div class="stat-label">تقييم 5 نجوم</div>
+      </div>
+      <div class="stats-card devil-glow">
+        <div class="stat-number glow-text">{{ section.settings.satisfaction_rate | default: '98%' }}</div>
+        <div class="stat-label">معدل الرضا</div>
+      </div>
+    </div>
+
+    <!-- Video Reviews -->
+    {%- if section.settings.video_review_1 != blank or section.settings.video_review_2 != blank -%}
+      <div class="video-reviews">
+        <h3 class="video-reviews-title">تقييمات بالفيديو</h3>
+        <div class="video-reviews-grid">
+          {%- if section.settings.video_review_1 != blank -%}
+            <div class="video-review devil-glow">
+              <video controls poster="{{ section.settings.video_1_poster | img_url: '400x300' }}">
+                <source src="{{ section.settings.video_review_1 }}" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو
+              </video>
+              <div class="video-info">
+                <h4>{{ section.settings.video_1_title | default: 'تجربة العميل مع Devil Eyes' }}</h4>
+                <p>{{ section.settings.video_1_description | default: 'شاهد كيف غيرت Devil Eyes مظهر السيارة' }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+          
+          {%- if section.settings.video_review_2 != blank -%}
+            <div class="video-review devil-glow">
+              <video controls poster="{{ section.settings.video_2_poster | img_url: '400x300' }}">
+                <source src="{{ section.settings.video_review_2 }}" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو
+              </video>
+              <div class="video-info">
+                <h4>{{ section.settings.video_2_title | default: 'عملية التركيب السهلة' }}</h4>
+                <p>{{ section.settings.video_2_description | default: 'تركيب Devil Eyes في أقل من 20 دقيقة' }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- Call to Action -->
+    <div class="reviews-cta">
+      <h3 class="cta-title">انضم إلى آلاف العملاء السعداء</h3>
+      <p class="cta-description">احصل على Devil Eyes الآن واجعل سيارتك تتميز عن الباقي</p>
+      <button class="btn-primary devil-glow" onclick="scrollToProduct()">
+        <span>اطلب الآن</span>
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .customer-reviews {
+    padding: 80px 0;
+    background: var(--gradient-dark);
+    position: relative;
+  }
+
+  .reviews-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-light-gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .review-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    transition: var(--transition-glow);
+  }
+
+  .review-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .reviewer-info {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .reviewer-avatar {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--color-devil-red);
+  }
+
+  .reviewer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-devil);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-white);
+  }
+
+  .reviewer-details {
+    flex: 1;
+  }
+
+  .reviewer-name {
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-white);
+    margin-bottom: 0.25rem;
+  }
+
+  .reviewer-location {
+    font-size: 0.9rem;
+    color: var(--color-light-gray);
+    margin-bottom: 0.5rem;
+  }
+
+  .review-rating {
+    display: flex;
+    gap: 0.2rem;
+  }
+
+  .star {
+    color: #FFD700;
+    font-size: 1rem;
+  }
+
+  .review-date {
+    font-size: 0.8rem;
+    color: var(--color-light-gray);
+  }
+
+  .review-content {
+    margin-bottom: 1rem;
+  }
+
+  .review-text {
+    color: var(--color-white);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .reviewer-car {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: var(--border-radius);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    color: var(--color-devil-red);
+    font-weight: 600;
+  }
+
+  .car-icon {
+    font-size: 1rem;
+  }
+
+  .review-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .stats-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition-glow);
+  }
+
+  .stats-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .stat-number {
+    font-family: var(--font-primary);
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .stat-label {
+    color: var(--color-light-gray);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .video-reviews {
+    margin-bottom: 4rem;
+  }
+
+  .video-reviews-title {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color-devil-red);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .video-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+  }
+
+  .video-review {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    transition: var(--transition-glow);
+  }
+
+  .video-review:hover {
+    transform: translateY(-5px);
+  }
+
+  .video-review video {
+    width: 100%;
+    height: auto;
+  }
+
+  .video-info {
+    padding: 1.5rem;
+  }
+
+  .video-info h4 {
+    font-family: var(--font-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-devil-red);
+    margin-bottom: 0.5rem;
+  }
+
+  .video-info p {
+    color: var(--color-light-gray);
+    line-height: 1.5;
+  }
+
+  .reviews-cta {
+    background: rgba(255, 0, 0, 0.05);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color-devil-red);
+    margin-bottom: 1rem;
+  }
+
+  .cta-description {
+    color: var(--color-light-gray);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .btn-primary {
+    background: var(--gradient-devil);
+    color: var(--color-white);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-glow);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .reviews-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .review-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .video-reviews-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .review-header {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .reviewer-info {
+      align-items: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<script>
+  function scrollToProduct() {
+    document.getElementById('product').scrollIntoView({
+      behavior: 'smooth'
+    });
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Customer Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "آراء العملاء"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "ماذا يقول عملاؤنا عن Devil Eyes"
+    },
+    {
+      "type": "header",
+      "content": "Reviewer 1"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_1_name",
+      "label": "Name",
+      "default": "أحمد محمد"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_1_location",
+      "label": "Location",
+      "default": "الرياض، السعودية"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_1_date",
+      "label": "Review Date",
+      "default": "منذ أسبوع"
+    },
+    {
+      "type": "textarea",
+      "id": "reviewer_1_review",
+      "label": "Review Text",
+      "default": "منتج رائع! غير شكل سيارتي تماماً. الإضاءة قوية والتركيب كان سهل جداً. أنصح به بشدة!"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_1_car",
+      "label": "Car Model",
+      "default": "BMW X5 2020"
+    },
+    {
+      "type": "image_picker",
+      "id": "reviewer_1_image",
+      "label": "Reviewer Image"
+    },
+    {
+      "type": "header",
+      "content": "Reviewer 2"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_2_name",
+      "label": "Name",
+      "default": "سارة أحمد"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_2_location",
+      "label": "Location",
+      "default": "دبي، الإمارات"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_2_date",
+      "label": "Review Date",
+      "default": "منذ 3 أيام"
+    },
+    {
+      "type": "textarea",
+      "id": "reviewer_2_review",
+      "label": "Review Text",
+      "default": "جودة ممتازة وخدمة عملاء رائعة. وصل المنتج بسرعة والتعبئة كانت محترفة. سيارتي أصبحت تلفت الأنظار!"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_2_car",
+      "label": "Car Model",
+      "default": "Mercedes C-Class 2019"
+    },
+    {
+      "type": "image_picker",
+      "id": "reviewer_2_image",
+      "label": "Reviewer Image"
+    },
+    {
+      "type": "header",
+      "content": "Reviewer 3"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_3_name",
+      "label": "Name",
+      "default": "خالد العلي"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_3_location",
+      "label": "Location",
+      "default": "الكويت، الكويت"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_3_date",
+      "label": "Review Date",
+      "default": "منذ يومين"
+    },
+    {
+      "type": "textarea",
+      "id": "reviewer_3_review",
+      "label": "Review Text",
+      "default": "أفضل استثمار لسيارتي! الإضاءة الحمراء تعطي مظهر شيطاني رهيب. المنتج أصلي والضمان ممتاز."
+    },
+    {
+      "type": "text",
+      "id": "reviewer_3_car",
+      "label": "Car Model",
+      "default": "Audi A4 2021"
+    },
+    {
+      "type": "image_picker",
+      "id": "reviewer_3_image",
+      "label": "Reviewer Image"
+    },
+    {
+      "type": "header",
+      "content": "Reviewer 4"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_4_name",
+      "label": "Name",
+      "default": "فاطمة حسن"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_4_location",
+      "label": "Location",
+      "default": "القاهرة، مصر"
+    },
+    {
+      "type": "text",
+      "id": "reviewer_4_date",
+      "label": "Review Date",
+      "default": "منذ 5 أيام"
+    },
+    {
+      "type": "textarea",
+      "id": "reviewer_4_review",
+      "label": "Review Text",
+      "default": "منتج عالي الجودة! التركيب كان أسهل مما توقعت. الدعم الفني ممتاز وردوا على جميع استفساراتي."
+    },
+    {
+      "type": "text",
+      "id": "reviewer_4_car",
+      "label": "Car Model",
+      "default": "Toyota Camry 2020"
+    },
+    {
+      "type": "image_picker",
+      "id": "reviewer_4_image",
+      "label": "Reviewer Image"
+    },
+    {
+      "type": "header",
+      "content": "Review Statistics"
+    },
+    {
+      "type": "text",
+      "id": "total_reviews",
+      "label": "Total Reviews",
+      "default": "2,847"
+    },
+    {
+      "type": "text",
+      "id": "average_rating",
+      "label": "Average Rating",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "five_star_percent",
+      "label": "Five Star Percentage",
+      "default": "94%"
+    },
+    {
+      "type": "text",
+      "id": "satisfaction_rate",
+      "label": "Satisfaction Rate",
+      "default": "98%"
+    },
+    {
+      "type": "header",
+      "content": "Video Reviews"
+    },
+    {
+      "type": "url",
+      "id": "video_review_1",
+      "label": "Video Review 1 URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "video_1_poster",
+      "label": "Video 1 Poster"
+    },
+    {
+      "type": "text",
+      "id": "video_1_title",
+      "label": "Video 1 Title",
+      "default": "تجربة العميل مع Devil Eyes"
+    },
+    {
+      "type": "textarea",
+      "id": "video_1_description",
+      "label": "Video 1 Description",
+      "default": "شاهد كيف غيرت Devil Eyes مظهر السيارة"
+    },
+    {
+      "type": "url",
+      "id": "video_review_2",
+      "label": "Video Review 2 URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "video_2_poster",
+      "label": "Video 2 Poster"
+    },
+    {
+      "type": "text",
+      "id": "video_2_title",
+      "label": "Video 2 Title",
+      "default": "عملية التركيب السهلة"
+    },
+    {
+      "type": "textarea",
+      "id": "video_2_description",
+      "label": "Video 2 Description",
+      "default": "تركيب Devil Eyes في أقل من 20 دقيقة"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Customer Reviews"
+    }
+  ]
+}
+{% endschema %}

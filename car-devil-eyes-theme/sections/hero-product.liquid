@@ -1,0 +1,500 @@
+<section class="hero-product" id="product">
+  <div class="hero-container">
+    <div class="hero-content">
+      <!-- Product Info -->
+      <div class="product-info">
+        <h1 class="product-title glow-text">
+          {{ section.settings.product_title | default: 'Car Devil Eyes LED' }}
+        </h1>
+        
+        <p class="product-subtitle">
+          {{ section.settings.product_subtitle | default: 'Transform your car into a beast with our premium LED devil eyes' }}
+        </p>
+
+        <div class="product-features">
+          <div class="feature-item">
+            <span class="feature-icon">⚡</span>
+            <span>{{ section.settings.feature_1 | default: 'High Brightness LED' }}</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔥</span>
+            <span>{{ section.settings.feature_2 | default: 'Devil Red Glow' }}</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🛡️</span>
+            <span>{{ section.settings.feature_3 | default: 'Waterproof IP67' }}</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">⚙️</span>
+            <span>{{ section.settings.feature_4 | default: 'Easy Installation' }}</span>
+          </div>
+        </div>
+
+        <div class="product-price">
+          <span class="price-label">السعر:</span>
+          <span class="price-amount glow-text">${{ section.settings.product_price | default: '199' }}</span>
+          {%- if section.settings.compare_price != blank -%}
+            <span class="compare-price">${{ section.settings.compare_price }}</span>
+          {%- endif -%}
+        </div>
+
+        <div class="product-actions">
+          <button class="btn-primary devil-glow" onclick="addToCart()">
+            <span>اطلب الآن</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </button>
+          
+          <div class="guarantee-badge">
+            <span class="guarantee-icon">✓</span>
+            <span>{{ section.settings.guarantee_text | default: 'ضمان سنتين' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Image -->
+      <div class="product-media">
+        <div class="product-image-container devil-glow">
+          {%- if section.settings.product_image != blank -%}
+            <img 
+              src="{{ section.settings.product_image | img_url: '800x600' }}" 
+              alt="{{ section.settings.product_title }}"
+              class="product-image"
+            >
+          {%- else -%}
+            <div class="product-placeholder">
+              <div class="devil-eye-animation">
+                <div class="eye left-eye"></div>
+                <div class="eye right-eye"></div>
+              </div>
+              <p>أضف صورة المنتج</p>
+            </div>
+          {%- endif -%}
+          
+          <!-- Glow Effects -->
+          <div class="glow-effect glow-1"></div>
+          <div class="glow-effect glow-2"></div>
+        </div>
+
+        <!-- Product Gallery Thumbnails -->
+        {%- if section.settings.gallery_image_1 != blank or section.settings.gallery_image_2 != blank or section.settings.gallery_image_3 != blank -%}
+          <div class="product-gallery">
+            {%- if section.settings.gallery_image_1 != blank -%}
+              <img src="{{ section.settings.gallery_image_1 | img_url: '150x150' }}" alt="Gallery 1" class="gallery-thumb">
+            {%- endif -%}
+            {%- if section.settings.gallery_image_2 != blank -%}
+              <img src="{{ section.settings.gallery_image_2 | img_url: '150x150' }}" alt="Gallery 2" class="gallery-thumb">
+            {%- endif -%}
+            {%- if section.settings.gallery_image_3 != blank -%}
+              <img src="{{ section.settings.gallery_image_3 | img_url: '150x150' }}" alt="Gallery 3" class="gallery-thumb">
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Background -->
+  <div class="hero-background">
+    <div class="bg-grid"></div>
+    <div class="floating-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-product {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 0 80px;
+    overflow: hidden;
+  }
+
+  .hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .product-title {
+    font-family: var(--font-primary);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .product-subtitle {
+    font-size: 1.3rem;
+    color: var(--color-light-gray);
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+
+  .product-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+  }
+
+  .feature-icon {
+    font-size: 1.2rem;
+  }
+
+  .product-price {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+  }
+
+  .price-amount {
+    font-family: var(--font-primary);
+    font-size: 2.5rem;
+    font-weight: 900;
+  }
+
+  .compare-price {
+    text-decoration: line-through;
+    color: var(--color-light-gray);
+    font-size: 1.5rem;
+  }
+
+  .product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-primary {
+    background: var(--gradient-devil);
+    color: var(--color-white);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: var(--border-radius-lg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition-glow);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .guarantee-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-silver);
+    font-size: 0.9rem;
+  }
+
+  .guarantee-icon {
+    color: var(--color-devil-red);
+    font-weight: bold;
+  }
+
+  .product-media {
+    position: relative;
+  }
+
+  .product-image-container {
+    position: relative;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    background: var(--gradient-dark);
+  }
+
+  .product-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .product-placeholder {
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-dark);
+    border: 2px dashed var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .devil-eye-animation {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .eye {
+    width: 40px;
+    height: 40px;
+    background: var(--color-devil-red);
+    border-radius: 50%;
+    box-shadow: var(--shadow-glow);
+    animation: devilBlink 2s infinite;
+  }
+
+  @keyframes devilBlink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.3; }
+  }
+
+  .glow-effect {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gradient-glow);
+    pointer-events: none;
+    animation: floatGlow 4s ease-in-out infinite;
+  }
+
+  .glow-1 {
+    width: 200px;
+    height: 200px;
+    top: -50px;
+    right: -50px;
+    animation-delay: 0s;
+  }
+
+  .glow-2 {
+    width: 150px;
+    height: 150px;
+    bottom: -30px;
+    left: -30px;
+    animation-delay: 2s;
+  }
+
+  @keyframes floatGlow {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-20px) scale(1.1); }
+  }
+
+  .product-gallery {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: center;
+  }
+
+  .gallery-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .gallery-thumb:hover {
+    border-color: var(--color-devil-red);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(255, 0, 0, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.3;
+  }
+
+  .floating-particles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--color-devil-red);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .particle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+  .particle:nth-child(2) { top: 60%; left: 80%; animation-delay: 1s; }
+  .particle:nth-child(3) { top: 80%; left: 20%; animation-delay: 2s; }
+  .particle:nth-child(4) { top: 30%; left: 70%; animation-delay: 3s; }
+  .particle:nth-child(5) { top: 70%; left: 50%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); opacity: 0.5; }
+    50% { transform: translateY(-30px); opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .product-features {
+      grid-template-columns: 1fr;
+    }
+
+    .product-price {
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  function addToCart() {
+    // Add to cart functionality
+    alert('تم إضافة المنتج إلى السلة!');
+  }
+
+  // Gallery image switching
+  document.addEventListener('DOMContentLoaded', function() {
+    const galleryThumbs = document.querySelectorAll('.gallery-thumb');
+    const mainImage = document.querySelector('.product-image');
+    
+    galleryThumbs.forEach(thumb => {
+      thumb.addEventListener('click', function() {
+        if (mainImage) {
+          mainImage.src = this.src.replace('150x150', '800x600');
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero Product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product Title",
+      "default": "Car Devil Eyes LED"
+    },
+    {
+      "type": "textarea",
+      "id": "product_subtitle",
+      "label": "Product Subtitle",
+      "default": "Transform your car into a beast with our premium LED devil eyes"
+    },
+    {
+      "type": "text",
+      "id": "product_price",
+      "label": "Product Price",
+      "default": "199"
+    },
+    {
+      "type": "text",
+      "id": "compare_price",
+      "label": "Compare Price (Optional)"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Main Product Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_1",
+      "label": "Gallery Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_2",
+      "label": "Gallery Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "gallery_image_3",
+      "label": "Gallery Image 3"
+    },
+    {
+      "type": "text",
+      "id": "feature_1",
+      "label": "Feature 1",
+      "default": "High Brightness LED"
+    },
+    {
+      "type": "text",
+      "id": "feature_2",
+      "label": "Feature 2",
+      "default": "Devil Red Glow"
+    },
+    {
+      "type": "text",
+      "id": "feature_3",
+      "label": "Feature 3",
+      "default": "Waterproof IP67"
+    },
+    {
+      "type": "text",
+      "id": "feature_4",
+      "label": "Feature 4",
+      "default": "Easy Installation"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee Text",
+      "default": "ضمان سنتين"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Product"
+    }
+  ]
+}
+{% endschema %}

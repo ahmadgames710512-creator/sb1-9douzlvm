@@ -1,0 +1,216 @@
+{% comment %}
+  DevilSight Product Page Template
+  Single product focus with detailed specifications
+{% endcomment %}
+
+<div class="product-container">
+  <div class="product-grid">
+    <!-- Product Images -->
+    <div class="product-media">
+      <div class="product-media__wrapper">
+        {% for image in product.images %}
+          <div class="product-media__item{% if forloop.first %} active{% endif %}" data-media-id="{{ image.id }}">
+            <img 
+              src="{{ image | img_url: '800x800' }}" 
+              alt="{{ image.alt | escape }}"
+              class="product-media__image"
+              loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+            >
+          </div>
+        {% endfor %}
+      </div>
+      
+      {% if product.images.size > 1 %}
+        <div class="product-thumbnails">
+          {% for image in product.images %}
+            <button class="thumbnail{% if forloop.first %} active{% endif %}" data-media-id="{{ image.id }}">
+              <img src="{{ image | img_url: '150x150' }}" alt="{{ image.alt | escape }}">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Product Information -->
+    <div class="product-info">
+      <h1 class="product-title">{{ product.title }}</h1>
+      
+      <div class="product-price">
+        <span class="price">{{ product.selected_or_first_available_variant.price | money }}</span>
+        {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+          <span class="compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+
+      <div class="product-description">
+        {{ product.description }}
+      </div>
+
+      <form action="/cart/add" method="post" enctype="multipart/form-data" class="product-form">
+        {% unless product.has_only_default_variant %}
+          <div class="product-variants">
+            {% for option in product.options_with_values %}
+              <div class="variant-input">
+                <label for="Option-{{ forloop.index }}">{{ option.name }}</label>
+                <select id="Option-{{ forloop.index }}" name="id">
+                  {% for value in option.values %}
+                    <option value="{{ value | escape }}"{% if option.selected_value == value %} selected="selected"{% endif %}>
+                      {{ value }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endfor %}
+          </div>
+        {% endunless %}
+
+        <div class="product-form__input product-form__quantity">
+          <label class="form__label" for="Quantity-{{ product.id }}">Quantity</label>
+          <input 
+            class="form__input" 
+            type="number" 
+            name="quantity" 
+            id="Quantity-{{ product.id }}" 
+            min="1" 
+            value="1"
+          >
+        </div>
+
+        <div class="product-form__buttons">
+          <button
+            type="submit"
+            name="add"
+            class="btn product-form__cart-submit"
+            {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}
+          >
+            <span>
+              {%- if product.selected_or_first_available_variant.available -%}
+                Add to Cart
+              {%- else -%}
+                Sold Out
+              {%- endif -%}
+            </span>
+            <div class="loading-overlay__spinner hidden">
+              <svg aria-hidden="true" focusable="false" role="presentation" class="spinner" viewBox="0 0 66 66">
+                <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+              </svg>
+            </div>
+          </button>
+        </div>
+
+        {% unless product.has_only_default_variant %}
+          <script type="application/json" id="ProductJSON-{{ product.id }}">
+            {{ product.variants | json }}
+          </script>
+        {% endunless %}
+      </form>
+
+      <!-- Product Features -->
+      <div class="product-features">
+        <div class="feature-item">
+          <div class="feature-icon">🔥</div>
+          <div class="feature-text">
+            <h4>High-Quality LEDs</h4>
+            <p>Premium automotive-grade LED technology</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-text">
+            <h4>Easy Installation</h4>
+            <p>Plug-and-play setup in minutes</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🛡️</div>
+          <div class="feature-text">
+            <h4>Waterproof</h4>
+            <p>IP67 rated for all weather conditions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Reviews Section -->
+<div class="product-reviews section-padding">
+  <div class="container">
+    <h2 class="section-title">Customer Reviews</h2>
+    <div class="reviews-grid">
+      <div class="review-item">
+        <div class="review-stars">★★★★★</div>
+        <p>"Amazing quality! The LED lights transformed my car's look completely. Easy to install and super bright!"</p>
+        <div class="reviewer-name">- Ahmad M.</div>
+      </div>
+      <div class="review-item">
+        <div class="review-stars">★★★★★</div>
+        <p>"Perfect for night driving. Great value for money and excellent customer service."</p>
+        <div class="reviewer-name">- Sarah L.</div>
+      </div>
+      <div class="review-item">
+        <div class="review-stars">★★★★★</div>
+        <p>"High quality LEDs that actually last. Highly recommend for any car enthusiast!"</p>
+        <div class="reviewer-name">- Hassan K.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Product variant selection
+  document.addEventListener('DOMContentLoaded', function() {
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    const mediaItems = document.querySelectorAll('.product-media__item');
+    
+    thumbnails.forEach(thumb => {
+      thumb.addEventListener('click', function() {
+        const mediaId = this.dataset.mediaId;
+        
+        // Update active states
+        thumbnails.forEach(t => t.classList.remove('active'));
+        mediaItems.forEach(m => m.classList.remove('active'));
+        
+        this.classList.add('active');
+        document.querySelector(`[data-media-id="${mediaId}"]`).classList.add('active');
+      });
+    });
+  });
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ request.origin | append: product.url | json }},
+  {% if product.featured_image %}
+    {% assign image_size = product.featured_image.width | append: 'x' %}
+    "image": [
+      {{ product.featured_image | img_url: image_size | prepend: "https:" | json }}
+    ],
+  {% endif %}
+  "description": {{ product.description | strip_html | json }},
+  {% if product.selected_or_first_available_variant.sku != blank %}
+    "sku": {{ product.selected_or_first_available_variant.sku | json }},
+  {% endif %}
+  "brand": {
+    "@type": "Brand",
+    "name": {{ shop.name | json }}
+  },
+  "offers": [
+    {%- for variant in product.variants -%}
+      {
+        "@type" : "Offer",
+        {%- if variant.sku != blank -%}
+          "sku": {{ variant.sku | json }},
+        {%- endif -%}
+        "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "price" : {{ variant.price | divided_by: 100.00 | json }},
+        "priceCurrency" : {{ cart.currency.iso_code | json }},
+        "url" : {{ request.origin | append: variant.url | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

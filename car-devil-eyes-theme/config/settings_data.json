@@ -1,0 +1,106 @@
+{
+  "current": {
+    "color_devil_red": "#FF0000",
+    "color_devil_orange": "#FF4500",
+    "color_black": "#000000",
+    "color_white": "#FFFFFF",
+    "type_header_font": "orbitron_n7",
+    "type_body_font": "rajdhani_n4",
+    "show_product_rating": true,
+    "show_product_specs": true,
+    "show_installation_guide": true,
+    "show_customer_reviews": true,
+    "contact_phone": "+966 123 456 789",
+    "contact_email": "info@devileyesled.com",
+    "contact_address": "الرياض، المملكة العربية السعودية",
+    "whatsapp_number": "966123456789",
+    "enable_lazy_loading": true,
+    "enable_animations": true,
+    "enable_glow_effects": true,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "DEVIL",
+          "logo_accent": "EYES"
+        }
+      },
+      "hero-product": {
+        "type": "hero-product",
+        "settings": {
+          "product_title": "Car Devil Eyes LED",
+          "product_subtitle": "Transform your car into a beast with our premium LED devil eyes",
+          "product_price": "199",
+          "feature_1": "High Brightness LED",
+          "feature_2": "Devil Red Glow",
+          "feature_3": "Waterproof IP67",
+          "feature_4": "Easy Installation",
+          "guarantee_text": "ضمان سنتين"
+        }
+      },
+      "product-specs": {
+        "type": "product-specs",
+        "settings": {
+          "section_title": "المواصفات التقنية",
+          "section_subtitle": "تفاصيل تقنية متقدمة لأداء استثنائي",
+          "voltage": "12V DC",
+          "power": "18W",
+          "current": "1.5A",
+          "led_type": "CREE XM-L2",
+          "diameter": "90mm",
+          "depth": "45mm",
+          "weight": "250g",
+          "material": "Aluminum Alloy",
+          "brightness": "3000 Lumens",
+          "beam_angle": "120°",
+          "color_temp": "6000K",
+          "lifespan": "50,000 Hours",
+          "waterproof": "IP67",
+          "temp_range": "-40°C to +85°C",
+          "vibration": "10G",
+          "warranty": "سنتان"
+        }
+      },
+      "installation-guide": {
+        "type": "installation-guide",
+        "settings": {
+          "section_title": "دليل التركيب",
+          "section_subtitle": "تركيب سهل وسريع في خطوات بسيطة",
+          "support_phone": "+966123456789",
+          "whatsapp_number": "966123456789",
+          "support_email": "support@devileyesled.com"
+        }
+      },
+      "customer-reviews": {
+        "type": "customer-reviews",
+        "settings": {
+          "section_title": "آراء العملاء",
+          "section_subtitle": "ماذا يقول عملاؤنا عن Devil Eyes",
+          "total_reviews": "2,847",
+          "average_rating": "4.9",
+          "five_star_percent": "94%",
+          "satisfaction_rate": "98%"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "logo_text": "DEVIL",
+          "logo_accent": "EYES",
+          "company_name": "Devil Eyes LED",
+          "phone_number": "+966 123 456 789",
+          "email": "info@devileyesled.com",
+          "address": "الرياض، المملكة العربية السعودية",
+          "whatsapp_number": "966123456789",
+          "whatsapp_message": "مرحباً، أريد الاستفسار عن Devil Eyes LED"
+        }
+      }
+    },
+    "content_for_index": [
+      "hero-product",
+      "product-specs",
+      "installation-guide",
+      "customer-reviews"
+    ]
+  }
+}

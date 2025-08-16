@@ -1,0 +1,65 @@
+{
+  "current": {
+    "color_primary": "#8B5CF6",
+    "color_secondary": "#EC4899",
+    "color_accent": "#F59E0B",
+    "color_background": "#FFFFFF",
+    "color_background_secondary": "#F8FAFC",
+    "color_text": "#1F2937",
+    "color_text_secondary": "#6B7280",
+    "type_header_font": "inter_n7",
+    "type_body_font": "inter_n4",
+    "heading_scale": 120,
+    "body_scale": 100,
+    "page_width": 1200,
+    "enable_sticky_header": true,
+    "products_per_row_desktop": 4,
+    "products_per_row_mobile": 1,
+    "show_product_rating": true,
+    "show_quick_add": true,
+    "cart_type": "drawer",
+    "enable_cart_notes": true,
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "show_announcement": true,
+          "announcement_text": "AUGUST SALE OVER 40% OFF + FREE SHIPPING TODAY ONLY",
+          "announcement_link": "/collections/all",
+          "show_close_button": true
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo_text": "LIGHT",
+          "logo_accent": "RIDE",
+          "menu": "main-menu"
+        }
+      },
+      "hero-banner": {
+        "type": "hero-banner",
+        "settings": {
+          "hero_heading": "GET YOUR LED EYES NOW",
+          "hero_subheading": "Transform your ride with premium LED lighting solutions designed for the modern driver",
+          "hero_button_text": "Shop Now",
+          "hero_button_link": "/collections/all",
+          "overlay_text": "GET YOUR LED EYES NOW"
+        }
+      },
+      "product-grid": {
+        "type": "product-grid",
+        "settings": {
+          "heading": "What Real Drivers Say: Lights That Turn Heads",
+          "subheading": "Discover our premium collection of LED lighting solutions",
+          "products_to_show": 5,
+          "show_view_all": true
+        }
+      }
+    },
+    "content_for_index": [
+      "hero-banner",
+      "product-grid"
+    ]
+  }
+}

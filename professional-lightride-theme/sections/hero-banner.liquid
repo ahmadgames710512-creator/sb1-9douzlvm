@@ -1,0 +1,415 @@
+{% comment %}
+  Professional Hero Banner Section
+{% endcomment %}
+
+<section class="hero-banner" id="hero-{{ section.id }}">
+  <div class="hero-banner__container">
+    <div class="hero-banner__content">
+      <!-- Hero Text Content -->
+      <div class="hero-banner__text">
+        {%- if section.settings.hero_heading != blank -%}
+          <h1 class="hero-banner__heading">
+            {{ section.settings.hero_heading }}
+          </h1>
+        {%- endif -%}
+        
+        {%- if section.settings.hero_subheading != blank -%}
+          <p class="hero-banner__subheading">
+            {{ section.settings.hero_subheading }}
+          </p>
+        {%- endif -%}
+        
+        {%- if section.settings.hero_button_text != blank -%}
+          <div class="hero-banner__actions">
+            <a href="{{ section.settings.hero_button_link | default: '#' }}" class="btn btn-primary btn-lg hero-banner__cta">
+              {{ section.settings.hero_button_text }}
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Hero Media -->
+      <div class="hero-banner__media">
+        {%- if section.settings.hero_image != blank -%}
+          <div class="hero-banner__image-wrapper">
+            <img
+              src="{{ section.settings.hero_image | img_url: '1200x800' }}"
+              alt="{{ section.settings.hero_image.alt | escape }}"
+              class="hero-banner__image"
+              width="{{ section.settings.hero_image.width }}"
+              height="{{ section.settings.hero_image.height }}"
+              loading="eager"
+            >
+            <div class="hero-banner__overlay">
+              <div class="hero-banner__cta-overlay">
+                {%- if section.settings.overlay_text != blank -%}
+                  <span class="hero-banner__overlay-text">{{ section.settings.overlay_text }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="hero-banner__placeholder">
+            <div class="hero-banner__placeholder-content">
+              <svg class="hero-banner__placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21,15 16,10 5,21"/>
+              </svg>
+              <p>Add your hero image</p>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Animated Background Elements -->
+    <div class="hero-banner__bg-elements">
+      <div class="bg-element bg-element--1"></div>
+      <div class="bg-element bg-element--2"></div>
+      <div class="bg-element bg-element--3"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-banner {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+  }
+
+  .hero-banner__container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-banner__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    min-height: 60vh;
+  }
+
+  .hero-banner__text {
+    color: white;
+  }
+
+  .hero-banner__heading {
+    font-size: clamp(3.2rem, 5vw, 5.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-banner__subheading {
+    font-size: 1.8rem;
+    line-height: 1.5;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+    font-weight: 400;
+  }
+
+  .hero-banner__actions {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero-banner__cta {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 1.5rem 3rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-lg);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-banner__cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .hero-banner__cta:hover::before {
+    left: 100%;
+  }
+
+  .hero-banner__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .btn-icon {
+    width: 2rem;
+    height: 2rem;
+    transition: transform var(--transition-normal);
+  }
+
+  .hero-banner__cta:hover .btn-icon {
+    transform: translateX(0.5rem);
+  }
+
+  .hero-banner__media {
+    position: relative;
+  }
+
+  .hero-banner__image-wrapper {
+    position: relative;
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-banner__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform var(--transition-slow);
+  }
+
+  .hero-banner__image-wrapper:hover .hero-banner__image {
+    transform: scale(1.05);
+  }
+
+  .hero-banner__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.4) 0%, transparent 50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+  }
+
+  .hero-banner__image-wrapper:hover .hero-banner__overlay {
+    opacity: 1;
+  }
+
+  .hero-banner__cta-overlay {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 2rem 3rem;
+    border-radius: var(--border-radius-lg);
+    text-align: center;
+    transform: translateY(2rem);
+    transition: transform var(--transition-normal);
+  }
+
+  .hero-banner__image-wrapper:hover .hero-banner__cta-overlay {
+    transform: translateY(0);
+  }
+
+  .hero-banner__overlay-text {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-banner__placeholder {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius-xl);
+    min-height: 40rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-banner__placeholder-content {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .hero-banner__placeholder-icon {
+    width: 6rem;
+    height: 6rem;
+    margin: 0 auto 1rem;
+  }
+
+  .hero-banner__bg-elements {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .bg-element {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .bg-element--1 {
+    width: 20rem;
+    height: 20rem;
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .bg-element--2 {
+    width: 15rem;
+    height: 15rem;
+    top: 60%;
+    right: 15%;
+    animation-delay: 2s;
+  }
+
+  .bg-element--3 {
+    width: 25rem;
+    height: 25rem;
+    bottom: 10%;
+    left: 50%;
+    animation-delay: 4s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(180deg);
+    }
+  }
+
+  @media screen and (max-width: 990px) {
+    .hero-banner__content {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      text-align: center;
+    }
+
+    .hero-banner__media {
+      order: -1;
+    }
+
+    .hero-banner__heading {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+    }
+
+    .hero-banner__subheading {
+      font-size: 1.6rem;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .hero-banner {
+      min-height: 70vh;
+    }
+
+    .hero-banner__container {
+      padding: 0 1.5rem;
+    }
+
+    .hero-banner__content {
+      gap: 3rem;
+    }
+
+    .hero-banner__heading {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-banner__subheading {
+      margin-bottom: 2rem;
+    }
+
+    .hero-banner__cta {
+      padding: 1.2rem 2.4rem;
+      font-size: 1.4rem;
+    }
+
+    .bg-element--1 {
+      width: 15rem;
+      height: 15rem;
+    }
+
+    .bg-element--2 {
+      width: 12rem;
+      height: 12rem;
+    }
+
+    .bg-element--3 {
+      width: 18rem;
+      height: 18rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Heading",
+      "default": "GET YOUR LED EYES NOW"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subheading",
+      "label": "Subheading",
+      "default": "Transform your ride with premium LED lighting solutions"
+    },
+    {
+      "type": "text",
+      "id": "hero_button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "hero_button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    },
+    {
+      "type": "text",
+      "id": "overlay_text",
+      "label": "Image Overlay Text",
+      "default": "GET YOUR LED EYES NOW"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

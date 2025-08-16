@@ -1,0 +1,130 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#FF0000">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | img_url: '32x32' }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    {{ content_for_header }}
+
+    {% style %}
+      :root {
+        --color-devil-red: #FF0000;
+        --color-devil-dark-red: #CC0000;
+        --color-devil-orange: #FF4500;
+        --color-black: #000000;
+        --color-dark-gray: #1a1a1a;
+        --color-medium-gray: #333333;
+        --color-light-gray: #666666;
+        --color-white: #FFFFFF;
+        --color-silver: #C0C0C0;
+        
+        --gradient-devil: linear-gradient(135deg, #FF0000 0%, #FF4500 50%, #FF0000 100%);
+        --gradient-dark: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+        --gradient-glow: radial-gradient(circle, rgba(255,0,0,0.3) 0%, transparent 70%);
+        
+        --shadow-glow: 0 0 20px rgba(255, 0, 0, 0.5);
+        --shadow-intense: 0 0 40px rgba(255, 0, 0, 0.8);
+        --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.5);
+        
+        --font-primary: 'Orbitron', 'Arial Black', sans-serif;
+        --font-secondary: 'Rajdhani', 'Arial', sans-serif;
+        
+        --border-radius: 8px;
+        --border-radius-lg: 16px;
+        --transition: all 0.3s ease;
+        --transition-glow: all 0.5s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-secondary);
+        background: var(--gradient-dark);
+        color: var(--color-white);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .glow-text {
+        text-shadow: 0 0 10px var(--color-devil-red), 0 0 20px var(--color-devil-red);
+      }
+
+      .devil-glow {
+        box-shadow: var(--shadow-glow);
+        transition: var(--transition-glow);
+      }
+
+      .devil-glow:hover {
+        box-shadow: var(--shadow-intense);
+      }
+    {% endstyle %}
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+  </head>
+
+  <body>
+    <a class="skip-to-content-link" href="#MainContent">
+      Skip to content
+    </a>
+
+    {% section 'header' %}
+
+    <main id="MainContent" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% section 'footer' %}
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}'
+      };
+
+      window.cartStrings = {
+        error: 'حدث خطأ أثناء تحديث السلة. يرجى المحاولة مرة أخرى.',
+        quantityError: 'يمكنك إضافة [quantity] فقط من هذا المنتج إلى السلة.'
+      }
+
+      window.variantStrings = {
+        addToCart: 'أضف إلى السلة',
+        soldOut: 'نفد المخزون',
+        unavailable: 'غير متوفر'
+      }
+    </script>
+  </body>
+</html>

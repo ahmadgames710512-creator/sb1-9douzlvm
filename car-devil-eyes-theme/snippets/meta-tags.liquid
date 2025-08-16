@@ -1,0 +1,146 @@
+{% comment %}
+  Car Devil Eyes SEO Meta Tags
+{% endcomment %}
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:type" content="website">
+<meta property="og:description" content="{{ page_description | default: shop.description | escape }}">
+
+{%- if page.image -%}
+  <meta property="og:image" content="http:{{ page.image | img_url: '1200x630' }}">
+  <meta property="og:image:secure_url" content="https:{{ page.image | img_url: '1200x630' }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+{%- endif -%}
+
+<!-- Twitter Card Meta Tags -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_description | default: shop.description | escape }}">
+
+<!-- Product-specific meta tags -->
+{%- if template contains 'product' -%}
+  <meta property="og:type" content="product">
+  <meta property="product:brand" content="{{ shop.name }}">
+  <meta property="product:availability" content="{% if product.available %}in stock{% else %}out of stock{% endif %}">
+  <meta property="product:condition" content="new">
+  <meta property="product:price:amount" content="{{ product.price | money_without_currency }}">
+  <meta property="product:price:currency" content="{{ shop.currency }}">
+  
+  {%- for image in product.images limit: 4 -%}
+    <meta property="og:image" content="https:{{ image.src | img_url: '1200x630' }}">
+  {%- endfor -%}
+{%- endif -%}
+
+<!-- Arabic/Middle East specific tags -->
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Automotive/LED specific tags -->
+<meta name="keywords" content="car devil eyes, LED car lights, automotive LED, car accessories, LED installation, car tuning, automotive lighting, devil eyes LED, car modification, LED headlights">
+<meta name="geo.region" content="SA">
+<meta name="geo.country" content="Saudi Arabia">
+<meta name="geo.placename" content="Riyadh">
+
+<!-- Mobile optimization -->
+<meta name="format-detection" content="telephone=yes">
+<meta name="format-detection" content="address=no">
+
+<!-- Performance hints -->
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Favicon and app icons -->
+<link rel="icon" type="image/x-icon" href="{{ 'favicon.ico' | asset_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ 'apple-touch-icon.png' | asset_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ 'favicon-32x32.png' | asset_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ 'favicon-16x16.png' | asset_url }}">
+<link rel="manifest" href="{{ 'site.webmanifest' | asset_url }}">
+
+<!-- Theme colors -->
+<meta name="theme-color" content="#FF0000">
+<meta name="msapplication-navbutton-color" content="#FF0000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ shop.name }}",
+  "description": "{{ shop.description | escape }}",
+  "url": "{{ shop.url }}",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "{{ 'logo.png' | asset_url }}"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+966-123-456-789",
+    "contactType": "customer service",
+    "availableLanguage": ["Arabic", "English"]
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Saudi Arabia"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ routes.search_url }}?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<!-- Product Schema -->
+{%- if template contains 'product' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Car Devil Eyes LED",
+  "description": "Premium LED devil eyes for cars with high brightness and easy installation",
+  "brand": {
+    "@type": "Brand",
+    "name": "Devil Eyes LED"
+  },
+  "category": "Automotive Lighting",
+  "offers": {
+    "@type": "Offer",
+    "price": "199",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "{{ shop.name }}"
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "2847",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": {
+        "@type": "Person",
+        "name": "أحمد محمد"
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+      },
+      "reviewBody": "منتج رائع! غير شكل سيارتي تماماً. الإضاءة قوية والتركيب كان سهل جداً."
+    }
+  ]
+}
+</script>
+{%- endif -%}

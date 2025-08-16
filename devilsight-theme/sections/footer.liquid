@@ -1,0 +1,67 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-main">
+      <!-- Brand Section -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-text">DevilSight</span>
+          <span class="logo-accent">LED</span>
+        </div>
+        <p class="footer-description">
+          Premium automotive LED lights designed for the modern Lebanese driver. 
+          Quality, style, and performance in every product.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/collections/all">Products</a></li>
+          <li><a href="/pages/about">About Us</a></li>
+          <li><a href="/pages/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-section">
+        <h3 class="footer-title">Get In Touch</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span>+961 123 456 789</span>
+          </div>
+          <div class="contact-item">
+            <span>info@devilsight.com</span>
+          </div>
+          <div class="contact-item">
+            <span>Beirut, Lebanon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          © {{ 'now' | date: "%Y" }} DevilSight LED. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone Number",
+      "default": "+961 123 456 789"
+    }
+  ]
+}
+{% endschema %}

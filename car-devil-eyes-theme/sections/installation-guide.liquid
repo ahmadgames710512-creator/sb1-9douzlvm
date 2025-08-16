@@ -1,0 +1,652 @@
+<section class="installation-guide" id="installation">
+  <div class="installation-container">
+    <div class="section-header">
+      <h2 class="section-title glow-text">{{ section.settings.section_title | default: 'دليل التركيب' }}</h2>
+      <p class="section-subtitle">{{ section.settings.section_subtitle | default: 'تركيب سهل وسريع في خطوات بسيطة' }}</p>
+    </div>
+
+    <div class="installation-content">
+      <!-- Installation Steps -->
+      <div class="installation-steps">
+        <div class="step-item devil-glow">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3 class="step-title">{{ section.settings.step_1_title | default: 'التحضير' }}</h3>
+            <p class="step-description">{{ section.settings.step_1_desc | default: 'أطفئ المحرك وافصل البطارية. تأكد من أن السيارة في مكان آمن ومضاء جيداً.' }}</p>
+            <div class="step-tools">
+              <span class="tool-item">🔧 مفك براغي</span>
+              <span class="tool-item">🔌 كماشة</span>
+              <span class="tool-item">💡 مصباح يدوي</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item devil-glow">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3 class="step-title">{{ section.settings.step_2_title | default: 'إزالة المصباح القديم' }}</h3>
+            <p class="step-description">{{ section.settings.step_2_desc | default: 'افتح غطاء المحرك وحدد موقع المصباح الأمامي. أزل البراغي والموصلات بحذر.' }}</p>
+            <div class="step-warning">
+              <span class="warning-icon">⚠️</span>
+              <span>تعامل مع الأجزاء بحذر لتجنب الكسر</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item devil-glow">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3 class="step-title">{{ section.settings.step_3_title | default: 'تركيب Devil Eyes' }}</h3>
+            <p class="step-description">{{ section.settings.step_3_desc | default: 'ضع Devil Eyes في المكان المحدد وثبته بالبراغي المرفقة. تأكد من الإحكام.' }}</p>
+            <div class="step-tip">
+              <span class="tip-icon">💡</span>
+              <span>استخدم الحشوات المطاطية لضمان الإحكام</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item devil-glow">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3 class="step-title">{{ section.settings.step_4_title | default: 'التوصيل الكهربائي' }}</h3>
+            <p class="step-description">{{ section.settings.step_4_desc | default: 'وصل الأسلاك حسب المخطط المرفق. الأحمر للموجب والأسود للسالب.' }}</p>
+            <div class="wiring-diagram">
+              <div class="wire red-wire">🔴 موجب (+12V)</div>
+              <div class="wire black-wire">⚫ سالب (Ground)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-item devil-glow">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h3 class="step-title">{{ section.settings.step_5_title | default: 'الاختبار والتشغيل' }}</h3>
+            <p class="step-description">{{ section.settings.step_5_desc | default: 'وصل البطارية وشغل المحرك. اختبر الإضاءة للتأكد من العمل الصحيح.' }}</p>
+            <div class="step-success">
+              <span class="success-icon">✅</span>
+              <span>إذا أضاءت العيون الشيطانية، فالتركيب ناجح!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Installation Video/Image -->
+      <div class="installation-media">
+        {%- if section.settings.installation_video != blank -%}
+          <div class="video-container devil-glow">
+            <video controls poster="{{ section.settings.video_poster | img_url: '600x400' }}">
+              <source src="{{ section.settings.installation_video }}" type="video/mp4">
+              متصفحك لا يدعم تشغيل الفيديو
+            </video>
+            <div class="video-overlay">
+              <div class="play-button">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        {%- elsif section.settings.installation_image != blank -%}
+          <div class="installation-image devil-glow">
+            <img src="{{ section.settings.installation_image | img_url: '600x400' }}" alt="Installation Guide">
+          </div>
+        {%- else -%}
+          <div class="installation-placeholder devil-glow">
+            <div class="placeholder-content">
+              <div class="placeholder-icon">🎥</div>
+              <h3>فيديو التركيب</h3>
+              <p>أضف فيديو أو صورة توضيحية للتركيب</p>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <!-- Quick Tips -->
+        <div class="quick-tips">
+          <h3 class="tips-title">نصائح سريعة</h3>
+          <div class="tips-list">
+            <div class="tip-item">
+              <span class="tip-icon">⏱️</span>
+              <span>{{ section.settings.tip_1 | default: 'وقت التركيب: 15-30 دقيقة' }}</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon">🔧</span>
+              <span>{{ section.settings.tip_2 | default: 'لا يحتاج أدوات خاصة' }}</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon">📱</span>
+              <span>{{ section.settings.tip_3 | default: 'دعم فني عبر الواتساب' }}</span>
+            </div>
+            <div class="tip-item">
+              <span class="tip-icon">🛡️</span>
+              <span>{{ section.settings.tip_4 | default: 'ضمان ضد عيوب التركيب' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Section -->
+    <div class="installation-support">
+      <h3 class="support-title">تحتاج مساعدة في التركيب؟</h3>
+      <p class="support-description">فريقنا الفني جاهز لمساعدتك في أي وقت</p>
+      <div class="support-options">
+        <a href="tel:{{ section.settings.support_phone | default: '+1234567890' }}" class="support-btn phone-btn">
+          <span class="support-icon">📞</span>
+          <span>اتصل بنا</span>
+        </a>
+        <a href="https://wa.me/{{ section.settings.whatsapp_number | default: '1234567890' }}" class="support-btn whatsapp-btn" target="_blank">
+          <span class="support-icon">💬</span>
+          <span>واتساب</span>
+        </a>
+        <a href="mailto:{{ section.settings.support_email | default: 'support@devileyesled.com' }}" class="support-btn email-btn">
+          <span class="support-icon">✉️</span>
+          <span>إيميل</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .installation-guide {
+    padding: 80px 0;
+    background: var(--gradient-dark);
+    position: relative;
+  }
+
+  .installation-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-title {
+    font-family: var(--font-primary);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-light-gray);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .installation-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+  }
+
+  .installation-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 1.5rem;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    transition: var(--transition-glow);
+  }
+
+  .step-item:hover {
+    transform: translateX(10px);
+  }
+
+  .step-number {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: var(--gradient-devil);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-white);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .step-content {
+    flex: 1;
+  }
+
+  .step-title {
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-devil-red);
+    margin-bottom: 1rem;
+  }
+
+  .step-description {
+    color: var(--color-white);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .step-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tool-item {
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: var(--border-radius);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.9rem;
+    color: var(--color-light-gray);
+  }
+
+  .step-warning {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 165, 0, 0.1);
+    border: 1px solid rgba(255, 165, 0, 0.3);
+    border-radius: var(--border-radius);
+    padding: 0.75rem;
+    color: #FFA500;
+    font-size: 0.9rem;
+  }
+
+  .step-tip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    border-radius: var(--border-radius);
+    padding: 0.75rem;
+    color: #00FF00;
+    font-size: 0.9rem;
+  }
+
+  .step-success {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    border-radius: var(--border-radius);
+    padding: 0.75rem;
+    color: #00FF00;
+    font-size: 0.9rem;
+  }
+
+  .wiring-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .wire {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-family: var(--font-primary);
+    font-weight: 600;
+  }
+
+  .red-wire {
+    background: rgba(255, 0, 0, 0.2);
+    border: 1px solid var(--color-devil-red);
+    color: var(--color-devil-red);
+  }
+
+  .black-wire {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-light-gray);
+    color: var(--color-light-gray);
+  }
+
+  .installation-media {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .video-container {
+    position: relative;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    background: var(--color-black);
+  }
+
+  .video-container video {
+    width: 100%;
+    height: auto;
+  }
+
+  .installation-image {
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+  }
+
+  .installation-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .installation-placeholder {
+    aspect-ratio: 16/9;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px dashed var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder-content {
+    text-align: center;
+  }
+
+  .placeholder-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .quick-tips {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+  }
+
+  .tips-title {
+    font-family: var(--font-primary);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-devil-red);
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .tip-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: rgba(255, 0, 0, 0.05);
+    border-radius: var(--border-radius);
+    border-left: 3px solid var(--color-devil-red);
+  }
+
+  .tip-icon {
+    font-size: 1.2rem;
+  }
+
+  .installation-support {
+    background: rgba(255, 0, 0, 0.05);
+    border: 2px solid var(--color-devil-red);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .support-title {
+    font-family: var(--font-primary);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color-devil-red);
+    margin-bottom: 1rem;
+  }
+
+  .support-description {
+    color: var(--color-light-gray);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .support-options {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .support-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius-lg);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition-glow);
+    border: 2px solid transparent;
+  }
+
+  .phone-btn {
+    background: var(--gradient-devil);
+    color: var(--color-white);
+  }
+
+  .whatsapp-btn {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: var(--color-white);
+  }
+
+  .email-btn {
+    background: linear-gradient(135deg, #4285F4, #34A853);
+    color: var(--color-white);
+  }
+
+  .support-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .support-icon {
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 768px) {
+    .installation-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .step-item {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .step-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .support-options {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .support-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Installation Guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "دليل التركيب"
+    },
+    {
+      "type": "textarea",
+      "id": "section_subtitle",
+      "label": "Section Subtitle",
+      "default": "تركيب سهل وسريع في خطوات بسيطة"
+    },
+    {
+      "type": "header",
+      "content": "Installation Steps"
+    },
+    {
+      "type": "text",
+      "id": "step_1_title",
+      "label": "Step 1 Title",
+      "default": "التحضير"
+    },
+    {
+      "type": "textarea",
+      "id": "step_1_desc",
+      "label": "Step 1 Description",
+      "default": "أطفئ المحرك وافصل البطارية. تأكد من أن السيارة في مكان آمن ومضاء جيداً."
+    },
+    {
+      "type": "text",
+      "id": "step_2_title",
+      "label": "Step 2 Title",
+      "default": "إزالة المصباح القديم"
+    },
+    {
+      "type": "textarea",
+      "id": "step_2_desc",
+      "label": "Step 2 Description",
+      "default": "افتح غطاء المحرك وحدد موقع المصباح الأمامي. أزل البراغي والموصلات بحذر."
+    },
+    {
+      "type": "text",
+      "id": "step_3_title",
+      "label": "Step 3 Title",
+      "default": "تركيب Devil Eyes"
+    },
+    {
+      "type": "textarea",
+      "id": "step_3_desc",
+      "label": "Step 3 Description",
+      "default": "ضع Devil Eyes في المكان المحدد وثبته بالبراغي المرفقة. تأكد من الإحكام."
+    },
+    {
+      "type": "text",
+      "id": "step_4_title",
+      "label": "Step 4 Title",
+      "default": "التوصيل الكهربائي"
+    },
+    {
+      "type": "textarea",
+      "id": "step_4_desc",
+      "label": "Step 4 Description",
+      "default": "وصل الأسلاك حسب المخطط المرفق. الأحمر للموجب والأسود للسالب."
+    },
+    {
+      "type": "text",
+      "id": "step_5_title",
+      "label": "Step 5 Title",
+      "default": "الاختبار والتشغيل"
+    },
+    {
+      "type": "textarea",
+      "id": "step_5_desc",
+      "label": "Step 5 Description",
+      "default": "وصل البطارية وشغل المحرك. اختبر الإضاءة للتأكد من العمل الصحيح."
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "url",
+      "id": "installation_video",
+      "label": "Installation Video URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "video_poster",
+      "label": "Video Poster Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "installation_image",
+      "label": "Installation Image"
+    },
+    {
+      "type": "header",
+      "content": "Quick Tips"
+    },
+    {
+      "type": "text",
+      "id": "tip_1",
+      "label": "Tip 1",
+      "default": "وقت التركيب: 15-30 دقيقة"
+    },
+    {
+      "type": "text",
+      "id": "tip_2",
+      "label": "Tip 2",
+      "default": "لا يحتاج أدوات خاصة"
+    },
+    {
+      "type": "text",
+      "id": "tip_3",
+      "label": "Tip 3",
+      "default": "دعم فني عبر الواتساب"
+    },
+    {
+      "type": "text",
+      "id": "tip_4",
+      "label": "Tip 4",
+      "default": "ضمان ضد عيوب التركيب"
+    },
+    {
+      "type": "header",
+      "content": "Support Contact"
+    },
+    {
+      "type": "text",
+      "id": "support_phone",
+      "label": "Support Phone",
+      "default": "+1234567890"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp Number",
+      "default": "1234567890"
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Support Email",
+      "default": "support@devileyesled.com"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Installation Guide"
+    }
+  ]
+}
+{% endschema %}
